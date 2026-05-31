@@ -81,7 +81,7 @@ The frontend still calls `/api`, so no frontend API changes are required.
 All services currently use the same PostgreSQL database through Prisma:
 
 ```text
-postgresql://maksimdenderis@localhost:5432/booking_system
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/booking_system"
 ```
 
 For a larger production system, the next step would be splitting the database

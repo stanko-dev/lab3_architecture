@@ -11,10 +11,9 @@ export const authRoutes = Router();
 
 authRoutes.post('/register', async (req, res, next) => {
   try {
-    const { email, password, role } = req.body as {
+    const { email, password } = req.body as {
       email?: string;
       password?: string;
-      role?: Role;
     };
 
     if (!email || !password) {
@@ -30,7 +29,7 @@ authRoutes.post('/register', async (req, res, next) => {
       data: {
         email,
         password: await bcrypt.hash(password, 10),
-        role: role || Role.USER,
+        role: Role.USER,
       },
     });
 

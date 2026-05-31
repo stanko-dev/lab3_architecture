@@ -1,6 +1,14 @@
 import 'dotenv/config';
 
+function required(name: string) {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} environment variable is required`);
+  }
+  return value;
+}
+
 export const env = {
   port: Number(process.env.AUTH_SERVICE_PORT || 4001),
-  jwtSecret: process.env.JWT_SECRET || 'your_secret_key',
+  jwtSecret: required('JWT_SECRET'),
 };
